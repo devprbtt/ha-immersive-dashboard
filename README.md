@@ -32,9 +32,20 @@ No tablet:
 
 ### Instalação
 
-1. No HACS, abra **⋮ → Repositórios personalizados**, adicione `https://github.com/devprbtt/ha-immersive-dashboard` com o tipo **Integração** e instale **Immersive Dashboard**. Sem HACS, copie `custom_components/immersive_dashboard` para a pasta `custom_components` da sua configuração.
-2. Reinicie o Home Assistant.
-3. Em **Configurações → Dispositivos e serviços → Adicionar integração**, escolha **Immersive Dashboard**.
+<!-- ha-marketplace:exclude-start -->
+[![Abrir no Marketplace do Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=devprbtt&repository=ha-immersive-dashboard&category=integration)
+
+Clique no botão acima, ou:
+
+- **Home Assistant 2026.11 ou mais novo:** em **Configurações → Marketplace**, clique em **Adicionar a partir de um link** e cole `https://github.com/devprbtt/ha-immersive-dashboard`.
+- **Versões anteriores, com HACS:** abra **⋮ → Repositórios personalizados**, cole o mesmo endereço e escolha o tipo **Integração**.
+- **Manualmente:** copie `custom_components/immersive_dashboard` para a pasta `custom_components` da sua configuração.
+<!-- ha-marketplace:exclude-end -->
+
+Depois de instalar:
+
+1. Reinicie o Home Assistant.
+2. Em **Configurações → Dispositivos e serviços → Adicionar integração**, escolha **Immersive Dashboard**.
 
 A página aparece no menu lateral. Para usá-la dentro de um painel existente, adicione o cartão `custom:immersive-dashboard` em uma visualização do tipo **Painel (cartão único)**.
 
@@ -90,9 +101,20 @@ On a tablet:
 
 ### Installation
 
-1. In HACS, open **⋮ → Custom repositories**, add `https://github.com/devprbtt/ha-immersive-dashboard` with the type **Integration**, and install **Immersive Dashboard**. Without HACS, copy `custom_components/immersive_dashboard` to the `custom_components` folder of your configuration.
-2. Restart Home Assistant.
-3. In **Settings → Devices & services → Add integration**, choose **Immersive Dashboard**.
+<!-- ha-marketplace:exclude-start -->
+[![Open in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=devprbtt&repository=ha-immersive-dashboard&category=integration)
+
+Use the button above, or:
+
+- **Home Assistant 2026.11 or newer:** in **Settings → Marketplace**, choose **Add from link** and paste `https://github.com/devprbtt/ha-immersive-dashboard`.
+- **Older versions, with HACS:** open **⋮ → Custom repositories**, paste the same address and choose the type **Integration**.
+- **By hand:** copy `custom_components/immersive_dashboard` to the `custom_components` folder of your configuration.
+<!-- ha-marketplace:exclude-end -->
+
+After installing:
+
+1. Restart Home Assistant.
+2. In **Settings → Devices & services → Add integration**, choose **Immersive Dashboard**.
 
 The page appears in the sidebar. To use it inside an existing dashboard, add the card `custom:immersive-dashboard` to a view of type **Panel (single card)**.
 

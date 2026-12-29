@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Screenshots and simpler installation steps in the README. The integration itself works the same as 0.1.0.
+
 ## 0.1.0
 
 First release.
