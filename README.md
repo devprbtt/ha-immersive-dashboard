@@ -11,6 +11,25 @@ Uma página de controle da casa em tela cheia para o Home Assistant, feita para 
 - **Cenas:** crie, edite, teste e apague cenas na própria página. São cenas normais do Home Assistant, então também funcionam em automações e nos assistentes de voz.
 - **Fotos:** toque na câmera para trocar a foto da casa, de um ambiente ou de uma cena.
 
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/home.jpg" alt="Início"><br>Início</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/rooms.jpg" alt="Ambientes"><br>Ambientes</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/lights.jpg" alt="Luzes"><br>Luzes</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/climate.jpg" alt="Clima"><br>Clima</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/room.jpg" alt="Um ambiente"><br>Um ambiente</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/scenes.jpg" alt="Cenas"><br>Cenas</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/scene-editor.jpg" alt="Editor de cenas"><br>Editor de cenas</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/rooms-editor.jpg" alt="Ambientes e fotos"><br>Ambientes e fotos</td>
+  </tr>
+</table>
+
+No tablet:
+
+<img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/tablet.jpg" alt="Ambientes no tablet">
+
 ### Instalação
 
 1. No HACS, abra **⋮ → Repositórios personalizados**, adicione `https://github.com/devprbtt/ha-immersive-dashboard` com o tipo **Integração** e instale **Immersive Dashboard**. Sem HACS, copie `custom_components/immersive_dashboard` para a pasta `custom_components` da sua configuração.
@@ -50,6 +69,25 @@ A full-screen home control page for Home Assistant, made for phones, tablets and
 - **Scenes:** create, edit, test and delete scenes on the page itself. They are normal Home Assistant scenes, so they also work in automations and with voice assistants.
 - **Photos:** tap the camera to change the photo of the home, a room or a scene.
 
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/home.jpg" alt="Home"><br>Home</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/rooms.jpg" alt="Rooms"><br>Rooms</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/lights.jpg" alt="Lights"><br>Lights</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/climate.jpg" alt="Climate"><br>Climate</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/room.jpg" alt="A room"><br>A room</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/scenes.jpg" alt="Scenes"><br>Scenes</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/scene-editor.jpg" alt="Scene editor"><br>Scene editor</td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/rooms-editor.jpg" alt="Rooms and photos"><br>Rooms and photos</td>
+  </tr>
+</table>
+
+On a tablet:
+
+<img src="https://raw.githubusercontent.com/devprbtt/ha-immersive-dashboard/main/docs/images/tablet.jpg" alt="Rooms on a tablet">
+
 ### Installation
 
 1. In HACS, open **⋮ → Custom repositories**, add `https://github.com/devprbtt/ha-immersive-dashboard` with the type **Integration**, and install **Immersive Dashboard**. Without HACS, copy `custom_components/immersive_dashboard` to the `custom_components` folder of your configuration.
@@ -83,3 +121,5 @@ The quickest way to create a scene: set the house the way you want it, tap **+**
 ## License
 
 Code: [MIT](LICENSE). The Montserrat font is under the [SIL Open Font License](custom_components/immersive_dashboard/frontend/OFL.txt).
+
+The photos in the screenshots are public domain (CC0), from [rawpixel](https://www.rawpixel.com/public-domain) and [StockSnap](https://stocksnap.io) (Burst, Markus Spiske, Matt Bango, World Travel Adventures). They show a demo home and are not part of the integration.
