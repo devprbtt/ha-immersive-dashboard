@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Immersive Dashboard",
+        "description": "Adiciona uma página em tela cheia montada a partir dos seus ambientes e dispositivos. Fotos, ambientes e cenas são ajustados na própria página.",
+        "data": {
+          "sidebar_title": "Nome na barra lateral"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Immersive Dashboard",
+        "data": {
+          "sidebar_title": "Nome na barra lateral"
+        }
+      }
+    }
+  }
+}

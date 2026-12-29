@@ -1,0 +1,85 @@
+# Immersive Dashboard
+
+*[Português](#português) · [English](#english)*
+
+## Português
+
+Uma página de controle da casa em tela cheia para o Home Assistant, feita para celular, tablet e painel de parede. Ela se monta sozinha a partir das **áreas** e dos **dispositivos** que você já tem. Não é preciso escrever YAML.
+
+- **Início:** uma barra de serviços (luzes, cortinas, clima, áudio, câmeras, segurança), só com o que existe na casa.
+- **Ambientes:** cada área com sua foto e seus próprios serviços.
+- **Cenas:** crie, edite, teste e apague cenas na própria página. São cenas normais do Home Assistant, então também funcionam em automações e nos assistentes de voz.
+- **Fotos:** toque na câmera para trocar a foto da casa, de um ambiente ou de uma cena.
+
+### Instalação
+
+1. No HACS, abra **⋮ → Repositórios personalizados**, adicione `https://github.com/devprbtt/ha-immersive-dashboard` com o tipo **Integração** e instale **Immersive Dashboard**. Sem HACS, copie `custom_components/immersive_dashboard` para a pasta `custom_components` da sua configuração.
+2. Reinicie o Home Assistant.
+3. Em **Configurações → Dispositivos e serviços → Adicionar integração**, escolha **Immersive Dashboard**.
+
+A página aparece no menu lateral. Para usá-la dentro de um painel existente, adicione o cartão `custom:immersive-dashboard` em uma visualização do tipo **Painel (cartão único)**.
+
+### Como usar
+
+| Quero… | Onde |
+| --- | --- |
+| Trocar a foto da casa | **Ajustes**, na tela inicial, e toque na câmera |
+| Trocar a foto de um ambiente | Abra o ambiente, vá em **Ajustes** e toque na câmera |
+| Mudar a ordem dos ambientes ou ocultar um | **Ajustes → Ambientes e fotos** |
+| Ocultar ou ordenar dispositivos | **Ajustes → Ambientes e fotos** e toque no nome do ambiente |
+| Criar uma cena | **Cenas → +** |
+| Editar uma cena | **Cenas** e toque em ••• |
+
+A forma mais rápida de criar uma cena: deixe a casa como você quer, toque em **+** e depois em **Usar estado atual**. Só administradores podem editar.
+
+### Bom saber
+
+- As fotos dos ambientes são as fotos das áreas do Home Assistant. Trocar em um lugar troca no outro.
+- Um ambiente aparece quando tem algum dispositivo que a página controla. Entidades ocultas no Home Assistant não aparecem.
+- A página usa o idioma do perfil de cada usuário. Para fixar português ou inglês para todos, veja **Ajustes → Ambientes e fotos**.
+- **Testar** aplica a cena de verdade: as luzes e cortinas se movem.
+- Cenas escritas à mão em YAML ou vindas de outras integrações aparecem na lista, mas só a foto, a posição e a visibilidade podem ser mudadas aqui.
+- Remover a integração apaga as escolhas da página. Suas cenas e fotos de áreas continuam no Home Assistant.
+
+## English
+
+A full-screen home control page for Home Assistant, made for phones, tablets and wall panels. It builds itself from the **areas** and **devices** you already have. No YAML needed.
+
+- **Home:** a bar of services (lights, shades, climate, audio, cameras, security) showing only what the home has.
+- **Rooms:** each area with its own photo and its own services.
+- **Scenes:** create, edit, test and delete scenes on the page itself. They are normal Home Assistant scenes, so they also work in automations and with voice assistants.
+- **Photos:** tap the camera to change the photo of the home, a room or a scene.
+
+### Installation
+
+1. In HACS, open **⋮ → Custom repositories**, add `https://github.com/devprbtt/ha-immersive-dashboard` with the type **Integration**, and install **Immersive Dashboard**. Without HACS, copy `custom_components/immersive_dashboard` to the `custom_components` folder of your configuration.
+2. Restart Home Assistant.
+3. In **Settings → Devices & services → Add integration**, choose **Immersive Dashboard**.
+
+The page appears in the sidebar. To use it inside an existing dashboard, add the card `custom:immersive-dashboard` to a view of type **Panel (single card)**.
+
+### How to use it
+
+| I want to… | Where |
+| --- | --- |
+| Change the home photo | **Settings** on the home screen, then tap the camera |
+| Change a room's photo | Open the room, go to **Settings**, then tap the camera |
+| Reorder rooms or hide one | **Settings → Rooms and photos** |
+| Hide or reorder devices | **Settings → Rooms and photos**, then tap the room's name |
+| Create a scene | **Scenes → +** |
+| Edit a scene | **Scenes**, then tap ••• |
+
+The quickest way to create a scene: set the house the way you want it, tap **+**, then **Use current state**. Only administrators can edit.
+
+### Good to know
+
+- Room photos are the Home Assistant area pictures. Changing one changes the other.
+- A room appears when it has a device this page controls. Entities hidden in Home Assistant do not appear.
+- The page uses the language of each user's profile. To fix it to Portuguese or English for everyone, see **Settings → Rooms and photos**.
+- **Test** applies the scene for real: lights and shades will move.
+- Scenes written by hand in YAML or coming from other integrations are listed, but only their photo, position and visibility can be changed here.
+- Removing the integration deletes the choices made on the page. Your scenes and area pictures stay in Home Assistant.
+
+## License
+
+Code: [MIT](LICENSE). The Montserrat font is under the [SIL Open Font License](custom_components/immersive_dashboard/frontend/OFL.txt).
