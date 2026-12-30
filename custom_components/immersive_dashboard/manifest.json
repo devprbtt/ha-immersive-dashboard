@@ -1,7 +1,7 @@
 {
   "domain": "immersive_dashboard",
   "name": "Immersive Dashboard",
-  "after_dependencies": ["scene"],
+  "after_dependencies": ["media_player", "scene"],
   "codeowners": ["@devprbtt"],
   "config_flow": true,
   "dependencies": ["config", "frontend", "http", "image_upload", "panel_custom", "websocket_api"],

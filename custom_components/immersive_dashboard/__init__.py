@@ -12,20 +12,35 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
 from homeassistant.core import Event, HomeAssistant, callback
-from homeassistant.helpers import config_validation as cv, entity_registry as er
+from homeassistant.helpers import (
+    config_validation as cv,
+    device_registry as dr,
+    entity_registry as er,
+)
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_SIDEBAR_TITLE, DEFAULT_SIDEBAR_TITLE, DOMAIN, PANEL_URL, STATIC_URL
+from .av import renamed
+from .const import (
+    CONF_SIDEBAR_TITLE,
+    DEFAULT_SIDEBAR_TITLE,
+    DOMAIN,
+    PANEL_URL,
+    SIGNAL_CHANGED,
+    SIGNAL_SERVICES,
+    STATIC_URL,
+)
+from .manager import ServiceManager
 from .settings import merge
 
+PLATFORMS = [Platform.SWITCH]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 STORAGE_VERSION = 1
 _FRONTEND = Path(__file__).parent / "frontend"
 _SCRIPT = "immersive-dashboard.js"
-_SIGNAL_CHANGED = f"{DOMAIN}_changed"
 
 
 @dataclass
@@ -35,6 +50,7 @@ class ImmersiveDashboardData:
     store: Store[dict[str, Any]]
     settings: dict[str, Any]
     script_url: str
+    manager: ServiceManager
 
 
 type ImmersiveDashboardConfigEntry = ConfigEntry[ImmersiveDashboardData]
@@ -56,8 +72,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ImmersiveDashboardConfig
     # The content hash makes browsers fetch the script again after an update.
     digest = await hass.async_add_executor_job(_script_digest)
     script_url = f"{STATIC_URL}/{_SCRIPT}?v={digest}"
-    data = ImmersiveDashboardData(store, await store.async_load() or {}, script_url)
+    manager = ServiceManager(hass, lambda: data.settings.get("av", {}))
+    data = ImmersiveDashboardData(store, await store.async_load() or {}, script_url, manager)
     entry.runtime_data = data
+    manager.refresh()
 
     # Loaded on every page, so the card also works on normal dashboards.
     frontend.add_extra_js_url(hass, script_url)
@@ -72,23 +90,43 @@ async def async_setup_entry(hass: HomeAssistant, entry: ImmersiveDashboardConfig
 
     @callback
     def _registry_updated(event: Event[er.EventEntityRegistryUpdatedData]) -> None:
-        if event.data["action"] == "update" and event.data["changes"].keys() & {
-            "name",
-            "entity_id",
-        }:
-            async_dispatcher_send(hass, _SIGNAL_CHANGED)
+        if event.data["action"] != "update":
+            return
+        changes = event.data["changes"]
+        if "entity_id" in changes:
+            old, new = changes["entity_id"], event.data["entity_id"]
+            settings = renamed(data.settings, old, new)
+            if settings != data.settings:
+                manager.rename(old, new)
+                data.settings = settings
+                store.async_delay_save(lambda: data.settings, 1)
+        if changes.keys() & {"name", "entity_id", "area_id", "device_id"}:
+            _refresh(hass, data)
+
+    @callback
+    def _device_updated(event: Event[dr.EventDeviceRegistryUpdatedData]) -> None:
+        # Entities without a room of their own are in the room of their device.
+        if event.data["action"] == "update" and "area_id" in event.data["changes"]:
+            _refresh(hass, data)
 
     entry.async_on_unload(
         hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, _registry_updated)
     )
+    entry.async_on_unload(
+        hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, _device_updated)
+    )
+    entry.async_on_unload(manager.stop)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_options_updated))
     # Pages that stayed open while the integration was reloaded.
-    async_dispatcher_send(hass, _SIGNAL_CHANGED)
+    async_dispatcher_send(hass, SIGNAL_CHANGED)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ImmersiveDashboardConfigEntry) -> bool:
     """Remove the page."""
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
     frontend.async_remove_panel(hass, PANEL_URL)
     frontend.remove_extra_js_url(hass, entry.runtime_data.script_url)
     return True
@@ -101,6 +139,14 @@ async def async_remove_entry(hass: HomeAssistant, entry: ImmersiveDashboardConfi
 
 async def _options_updated(hass: HomeAssistant, entry: ImmersiveDashboardConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+@callback
+def _refresh(hass: HomeAssistant, data: ImmersiveDashboardData) -> None:
+    """Bring the services, their switches and every open page up to date."""
+    data.manager.refresh()
+    async_dispatcher_send(hass, SIGNAL_SERVICES)
+    async_dispatcher_send(hass, SIGNAL_CHANGED)
 
 
 def _script_digest() -> str:
@@ -125,7 +171,7 @@ def _payload(hass: HomeAssistant, data: ImmersiveDashboardData) -> dict[str, Any
         for entity in er.async_get(hass).entities.values()
         if entity.name and not entity.disabled
     }
-    return {"settings": data.settings, "names": names}
+    return {"settings": data.settings, "names": names, "services": data.manager.describe()}
 
 
 @websocket_api.websocket_command({vol.Required("type"): "immersive_dashboard/subscribe"})
@@ -145,7 +191,7 @@ def _ws_subscribe(
         connection.send_message(websocket_api.event_message(msg["id"], _payload(hass, data)))
 
     connection.subscriptions[msg["id"]] = async_dispatcher_connect(
-        hass, _SIGNAL_CHANGED, _send
+        hass, SIGNAL_CHANGED, _send
     )
     connection.send_result(msg["id"])
     _send()
@@ -170,4 +216,4 @@ async def _ws_update(
         return
     await data.store.async_save(data.settings)
     connection.send_result(msg["id"])
-    async_dispatcher_send(hass, _SIGNAL_CHANGED)
+    _refresh(hass, data)

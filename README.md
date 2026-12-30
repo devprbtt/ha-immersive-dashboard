@@ -62,6 +62,18 @@ A página aparece no menu lateral. Para usá-la dentro de um painel existente, a
 
 A forma mais rápida de criar uma cena: deixe a casa como você quer, toque em **+** e depois em **Usar estado atual**. Só administradores podem editar.
 
+### Áudio e vídeo
+
+Em **Ajustes → Áudio e vídeo**, diga como os aparelhos estão ligados entre si: por exemplo, Apple TV → receiver na entrada HDMI 1, e receiver → TV na entrada HDMI 2. Cada fonte vira um serviço no ambiente do último aparelho.
+
+- **Tocar no ícone** liga os aparelhos, escolhe as entradas e abre os controles.
+- **O botão de energia** desliga tudo, menos o que outro ambiente estiver usando.
+- **O volume** é uma barra quando o aparelho informa o volume atual, e botões + e − quando não informa.
+- **Aparelhos por infravermelho**, que só existem como botões no Home Assistant, entram em **Aparelho por comandos**. Como não informam se estão ligados, a página lembra o último comando.
+- Cada serviço também é um interruptor, para usar em cenas, automações e por voz.
+
+Há controle por gestos para Apple TV, LG webOS, Kodi, Android TV, Roku e TVs Samsung. Uma TV ou Apple TV sem conexões também funciona sozinha.
+
 ### Bom saber
 
 - As fotos dos ambientes são as fotos das áreas do Home Assistant. Trocar em um lugar troca no outro.
@@ -130,6 +142,18 @@ The page appears in the sidebar. To use it inside an existing dashboard, add the
 | Edit a scene | **Scenes**, then tap ••• |
 
 The quickest way to create a scene: set the house the way you want it, tap **+**, then **Use current state**. Only administrators can edit.
+
+### Audio and video
+
+In **Settings → Audio and video**, say how the devices are connected: for example, Apple TV → receiver on input HDMI 1, and receiver → TV on input HDMI 2. Each source becomes a service in the room of the last device.
+
+- **Tapping the icon** turns the devices on, selects the inputs and opens the controls.
+- **The power button** turns everything off, except what another room is using.
+- **Volume** is a slider when the device reports its current volume, and + and − buttons when it does not.
+- **Infrared devices** that only exist as buttons in Home Assistant are added under **Device made of commands**. They cannot report whether they are on, so the page remembers the last command.
+- Each service is also a switch, for scenes, automations and voice.
+
+Swipe controls are available for Apple TV, LG webOS, Kodi, Android TV, Roku and Samsung TVs. A TV or Apple TV without connections also works on its own.
 
 ### Good to know
 
